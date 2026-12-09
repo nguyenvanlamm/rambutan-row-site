@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "target": "/home/lam/Documents/projects/Game mobile/rambutan-row-site/.claude/worktrees/s9-site (branch worktree-s9-site @ 49f3246), served at http://127.0.0.1:8765/",
+    "mode": "evidence-only",
+    "orchestrated_by": "design-optimizer",
+    "skip_checks": [
+      "clarity",
+      "robots-sitemap",
+      "markdown-pages",
+      "crawler-access"
+    ],
+    "audience": "iPhone players discovering an unreleased puzzle game (English only); AI/search agents summarising it",
+    "primary_goal": "Understand the game, trust it, and come back / get it when it launches (no store link yet)",
+    "sampled_surfaces": [
+      "index.html",
+      "privacy.html",
+      "support.html"
+    ],
+    "limitations": [
+      "Rendering checked only in headless Linux Chromium (Playwright) at 320/360/375/390/1440 CSS px; no real iPhone Safari, so iOS font fallback (Avenir Next Condensed) was not observed",
+      "No screen reader or manual keyboard walk-through; landmarks, headings and focus styles inspected from source and DOM only",
+      "Performance is localhost lab data only; no field Core Web Vitals and no GitHub Pages network timing",
+      "Live URL is an older copy and was not fetched; agent-readiness scan reused from search-optimizer (scanned 2026-12-09, live URL)",
+      "Unexpected untracked fonts/ (Barlow woff2 + OFL) appeared in the target at 14:41:54 +07 during the run, not created by this audit; audited files unchanged"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "evidence/manifest.json",
+      "method": "read capture manifest",
+      "observation": "captured_at 2026-12-09T07:40:00Z from the worktree at 49f3246 served on 127.0.0.1; page.html, llms.txt identical to worktree files (diff); screenshots desktop 1440 and mobile 390, fold and full, for all 3 pages",
+      "limitations": "Capture is lab evidence, not field data"
+    },
+    {
+      "id": "E2",
+      "source": "index.html:83-148",
+      "method": "source inspection",
+      "observation": "Tokens --sky #1A3591, --sky-hi #10246B, --sky-lo #2648B5, --glow #D9368B, --cane #C6E33A; fonts --cond 'Avenir Next Condensed','Roboto Condensed','Arial Narrow','Helvetica Neue',system-ui and --sans system-ui; border-radius 8px (.sign:102, .words li:130), 10px (.soon:113), 14px (.card:125), 18px (.scene:118); no Barlow, no near-black plates, no white primary cells, no triangle/arrow marks",
+      "limitations": "Source only; rendering covered by E6"
+    },
+    {
+      "id": "E3",
+      "source": "evidence/screenshots/index-desktop-fold.webp, index-desktop-full.webp, index-mobile-fold.webp, index-mobile-full.webp",
+      "method": "visual review of saved screenshots (1440 and 390 CSS px)",
+      "observation": "Rounded outline wordmark pill, rounded chartreuse 'Coming soon' pill with a pressed-button shadow, rounded cards and illustration frame, non-condensed sans headings; hand-drawn SVG scene as the only product visual; at 390 the scene starts below the CTA and trust list",
+      "limitations": "Two viewports only"
+    },
+    {
+      "id": "E4",
+      "source": "privacy.html:68-80, support.html:74-86; evidence/screenshots/privacy-desktop-fold.webp, support-mobile-fold.webp",
+      "method": "source + screenshot review",
+      "observation": "Secondary pages repeat the rounded 8px sign with a different font stack ending in sans-serif (no system-ui/Helvetica Neue), so the wordmark renders in a different face than on index",
+      "limitations": "Linux Chromium fonts only"
+    },
+    {
+      "id": "E5",
+      "source": "og-image.png (1200x630); img/home-320.webp; img/game-320.webp",
+      "method": "visual review of the shipped game art and share card",
+      "observation": "Game and share card use the approved Stand Notice look: square road-sign wordmark plate with arrow, condensed grotesque (Barlow-style) type, near-black UI plates, white primary cell ('New cane', 'Open Up'), sharp corners, triangle mark, cobalt sky with fuchsia horizon",
+      "limitations": "Font identity judged visually from raster art"
+    },
+    {
+      "id": "E6",
+      "source": "Playwright CDP CSS.getPlatformFontsForNode, scratchpad uxax-tools/probe.json",
+      "method": "headless Chromium 1217 on Linux, viewports 320/390/1440",
+      "observation": "index h1 and .sign render in Noto Sans; privacy/support .sign renders in Arial while their h1 renders in Noto Sans; computed border-radius of .sign 8px on all pages",
+      "limitations": "iPhone Safari would use Avenir Next Condensed; not observed"
+    },
+    {
+      "id": "E7",
+      "source": "index.html:98,104,147; Playwright overflow probe (uxax-tools/ovf.py, idx320.png)",
+      "method": "measure documentElement.scrollWidth vs clientWidth at 320/360/375/390/1440",
+      "observation": "index.html scrollWidth 369 at 320 and 360 CSS px (49 px and 9 px of horizontal scroll); offending elements are nav and its 'Support' link (right edge 369); at 320 the Support link is cut off on screen; no overflow at 375/390/1440; privacy and support pages do not overflow at 320",
+      "limitations": "Viewport resize, not a device"
+    },
+    {
+      "id": "E8",
+      "source": "Playwright target-size probe (probe.json 'small')",
+      "method": "getBoundingClientRect of a/summary",
+      "observation": "Header nav links are 20 px tall (FAQ 29x20, Support 57x20, 'How it works' 91x20) with 18 px horizontal gaps; footer links 19 px tall inline text",
+      "limitations": "Passes WCAG 2.2 2.5.8 via the spacing exception; judged against Apple's 44 pt touch guidance for an iPhone audience"
+    },
+    {
+      "id": "E9",
+      "source": "index.html:84-143, privacy.html:68-79; uxax-tools/contrast.py",
+      "method": "WCAG 2.x relative-luminance contrast computation (alpha composited)",
+      "observation": "All sampled text passes AA: ink #F3F7FF on #1A3591 9.97:1; muted #C2CDEE on #1A3591 6.76:1; nav muted on #10246B 8.92:1; #C6E33A link/em on #1A3591 7.36:1; .num 14px #C6E33A on card #142C7C 8.60:1; card muted on card 7.89:1; .soon #1B2408 on #C6E33A 11.09:1, its 0.85-opacity small text 7.55:1; footer muted on #0E2419 10.32:1; white link on #2648B5 7.85:1 / #7A3A9A 7.24:1. Approved Stand Notice pairs: white on #0B0B0C 19.67:1, #C4DE30 on #0B0B0C 12.96:1, #0B0B0C on #C4DE30 12.96:1, white on #1533AC 9.99:1, white on #2B52D6 6.40:1, white on #C8268A 5.12:1, #C4DE30 on #1533AC 6.59:1; hairline rgba(255,255,255,.26) is 2.22:1 on #0B0B0C and 1.96:1 on #1533AC (decorative only)",
+      "limitations": "Gradient areas sampled at stop colours; text over #D9368B (4.03:1) is not present in the rendered layout"
+    },
+    {
+      "id": "E10",
+      "source": "index.html:151-304; Playwright landmark probe",
+      "method": "DOM query",
+      "observation": "index.html has header, nav and footer landmarks but no main element; privacy.html:83 and support.html:89 use main; heading order h1 > h2 > h3 is consistent; SVG scene has role=img with a title (index.html:169-170); reduced-motion respected (index.html:92)",
+      "limitations": "No screen-reader run"
+    },
+    {
+      "id": "E11",
+      "source": "index.html:29-80, privacy.html:26-66, support.html:26-72",
+      "method": "JSON parse of every ld+json block + compare with visible content",
+      "observation": "All three blocks parse. #game (VideoGame+MobileApplication) lists screenshot img/game-640.webp, row1-640.webp, home-640.webp (index.html:46-50) but no img element on any page references img/; FAQPage text matches the visible FAQ; #game has no publisher/author; support.html:46-51 declares an Organization without @id",
+      "limitations": "No external validator run (would send the URL to a third party); rich-result eligibility not assessed"
+    },
+    {
+      "id": "E12",
+      "source": "Playwright probe.json; curl http://127.0.0.1:8765/",
+      "method": "local lab load, headless Chromium, no throttling",
+      "observation": "Each page makes 1 request (the HTML; CSS inline, no web fonts, no images, no JS); index.html 21,915 bytes; LCP 40-80 ms, CLS 0 at 320/390/1440",
+      "limitations": "Localhost timings are not representative of real networks; no field data"
+    },
+    {
+      "id": "E13",
+      "source": "evidence/llms.txt (= llms.txt:1-23)",
+      "method": "format and accuracy read-through",
+      "observation": "H1, one-paragraph blockquote summary, key facts (platform, unreleased, no store link, English only, price, privacy), H2 Pages with the 3 canonical URLs and a Contact link; facts agree with index.html, support.html and privacy.html",
+      "limitations": "Provider adoption of llms.txt not claimed; file sits under /rambutan-row-site/, not the host root"
+    },
+    {
+      "id": "E14",
+      "source": "evidence/agent-readiness/scan.json, fixes.md",
+      "method": "read reused isitagentready scan (level 2/5)",
+      "observation": "robots, sitemap, AI bot rules and Content Signals pass; Link headers, Markdown negotiation, API catalog, MCP card, A2A card, agent-skills index, WebMCP and ARD fail; commerce checks neutral; the page has no copy/share/open-in-AI controls",
+      "limitations": "Scan ran against the older live copy; the failing protocol items target sites with APIs/agents and are owned by website-agent-readiness"
+    },
+    {
+      "id": "E15",
+      "source": "index.html:111-115, 163, 289-296",
+      "method": "source + screenshot (index-desktop-fold.webp, index-mobile-fold.webp)",
+      "observation": "Both 'Coming soon to the App Store' elements are span.soon role=note styled as a raised chartreuse button (10px radius, 0 3px 0 #7E9420 shadow); they are not links and do nothing on tap; the hero has no other action; the only working action in the final section is a small underlined 'Read how to play' link",
+      "limitations": "No analytics or user test; harm to interest is inferred from the affordance"
+    }
+  ],
+  "coverage": [
+    {
+      "aspect": "clarity",
+      "status": "not-tested",
+      "rationale": "skipped — owned by dont-make-me-think",
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "aspect": "brand",
+      "status": "issues",
+      "rationale": "Compared against the approved Stand Notice direction and the shipped game/share art: palette, type, corners, wordmark and product visuals diverge",
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "finding_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "aspect": "responsive",
+      "status": "issues",
+      "rationale": "No overflow at 375/390/1440 and on privacy/support at 320; index overflows at 320 and 360 because the header nav does not wrap",
+      "evidence_ids": [
+        "E3",
+        "E7",
+        "E8"
+      ],
+      "finding_ids": [
+        "F3"
+      ]
+    },
+    {
+      "aspect": "accessibility",
+      "status": "issues",
+      "rationale": "Contrast passes AA for all sampled text (E9); reflow failure at 320 (WCAG 1.4.10) and missing main landmark on index. Untested: screen reader, manual keyboard order and focus visibility on summary elements",
+      "evidence_ids": [
+        "E7",
+        "E9",
+        "E10"
+      ],
+      "finding_ids": [
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "aspect": "performance",
+      "status": "pass",
+      "rationale": "Lab only: one ~22 KB request per page, CLS 0, no render-blocking fonts or scripts. Field CWV not available; adding fonts and screenshots (T4, T5) must re-check this",
+      "evidence_ids": [
+        "E12"
+      ],
+      "finding_ids": []
+    },
+    {
+      "aspect": "conversion",
+      "status": "issues",
+      "rationale": "Entry and value are clear, but the primary call to action is a non-interactive button look-alike and the game is never shown as it really looks",
+      "evidence_ids": [
+        "E3",
+        "E15"
+      ],
+      "finding_ids": [
+        "F5",
+        "F2"
+      ]
+    },
+    {
+      "aspect": "robots-sitemap",
+      "status": "not-tested",
+      "rationale": "skipped — owned by website-agent-readiness",
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "aspect": "structured-data",
+      "status": "issues",
+      "rationale": "All JSON-LD parses and FAQ matches visible text; screenshots declared but not shown, and no publisher entity",
+      "evidence_ids": [
+        "E11"
+      ],
+      "finding_ids": [
+        "F2",
+        "F6"
+      ]
+    },
+    {
+      "aspect": "markdown-pages",
+      "status": "not-tested",
+      "rationale": "skipped — owned by website-agent-readiness",
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "aspect": "llms-txt",
+      "status": "pass",
+      "rationale": "Well-formed per the llms.txt proposal, accurate, curated links to the 3 canonical pages",
+      "evidence_ids": [
+        "E1",
+        "E13"
+      ],
+      "finding_ids": []
+    },
+    {
+      "aspect": "crawler-access",
+      "status": "not-tested",
+      "rationale": "skipped — owned by website-agent-readiness",
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "aspect": "ai-actions",
+      "status": "pass",
+      "rationale": "No copy/share/open-in-AI controls exist and none is needed for a 3-page pre-launch site; canonical URLs and the share card are valid. Scan failures (MCP, A2A, API catalog, WebMCP) do not apply to a static site without APIs",
+      "evidence_ids": [
+        "E11",
+        "E14"
+      ],
+      "finding_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "aspect": "brand",
+      "kind": "observed",
+      "severity": "medium",
+      "confidence": "high",
+      "title": "Site styling does not follow the approved Stand Notice direction used by the game and share card",
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "recommendation": "Move all three pages to Stand Notice tokens: --sky-hi #09185E, --sky #1533AC, --sky-lo #2B52D6, --glow #C8268A, --cane #C4DE30, --plate #0B0B0C, --rule rgba(255,255,255,.26); border-radius 0 everywhere; self-hosted Barlow (body), Barlow Semi Condensed (UI labels) and Barlow Condensed (headings, wordmark) as subset woff2 with font-display:swap; replace the rounded outline pill with the square road-sign wordmark plate with arrow from og-image.png; near-black plates for cards/FAQ, white primary cell for the main action, triangle marks instead of rounded bullets; share one token block across index, privacy and support so the wordmark renders identically"
+    },
+    {
+      "id": "F2",
+      "aspect": "brand",
+      "related_aspects": [
+        "conversion",
+        "structured-data"
+      ],
+      "kind": "observed",
+      "severity": "medium",
+      "confidence": "high",
+      "title": "Real game screenshots are never shown; the hero uses a hand-drawn SVG that does not look like the game",
+      "evidence_ids": [
+        "E3",
+        "E5",
+        "E11"
+      ],
+      "recommendation": "Show img/game, img/row1 and img/home (srcset 320w/640w, explicit width/height, descriptive alt, loading=lazy except the hero image) in a phone frame in the hero and in How it works; keep or drop the SVG as a secondary illustration; this also makes the JSON-LD screenshot property describe visible content"
+    },
+    {
+      "id": "F3",
+      "aspect": "responsive",
+      "related_aspects": [
+        "accessibility"
+      ],
+      "kind": "observed",
+      "severity": "medium",
+      "confidence": "high",
+      "title": "Home page scrolls sideways at 320-360 px and the Support link is cut off; nav tap targets are 20 px tall",
+      "evidence_ids": [
+        "E7",
+        "E8"
+      ],
+      "recommendation": "Let header.top wrap (flex-wrap: wrap) or drop the nav under the wordmark below ~400 px, reduce the nav gap, and give nav links padding so each hit area is at least 44 px tall (meets WCAG 2.2 2.5.8 and Apple touch guidance); keep white-space: nowrap only on the wordmark"
+    },
+    {
+      "id": "F4",
+      "aspect": "accessibility",
+      "kind": "observed",
+      "severity": "low",
+      "confidence": "high",
+      "title": "index.html has no main landmark (privacy and support do)",
+      "evidence_ids": [
+        "E10"
+      ],
+      "recommendation": "Wrap the hero and content sections in a single main element, leaving header/nav and footer outside it (WCAG 1.3.1; lets screen-reader users jump past the header)"
+    },
+    {
+      "id": "F5",
+      "aspect": "conversion",
+      "kind": "observed",
+      "severity": "medium",
+      "confidence": "medium",
+      "title": "The only call to action is a non-interactive 'Coming soon' pill styled as a pressable button",
+      "evidence_ids": [
+        "E3",
+        "E15"
+      ],
+      "recommendation": "Restyle 'Coming soon to the App Store' as a status plate (Stand Notice: near-black plate, triangle mark, no raised shadow or button shape) and give the hero one real action, e.g. a white-cell 'See a row play' link to the screenshots / #how; when an App Store page exists (pre-orders can open before release), replace the plate with Apple's official badge linking to it, using an App Store Connect campaign link to count taps without site tracking. Expected effect on interest is unmeasured"
+    },
+    {
+      "id": "F6",
+      "aspect": "structured-data",
+      "kind": "observed",
+      "severity": "low",
+      "confidence": "high",
+      "title": "Game entity has no publisher/author and the support Organization has no @id to link to",
+      "evidence_ids": [
+        "E11"
+      ],
+      "recommendation": "Give the support-page Organization an @id (…/#publisher), define it once in the index @graph with name and email, and reference it from #game as publisher and author; do not add ratings, reviews or a release date until they exist"
+    }
+  ],
+  "plan": [
+    {
+      "id": "T1",
+      "phase": 0,
+      "priority": "P2",
+      "finding_ids": [],
+      "title": "Measure on a real iPhone: Safari rendering, VoiceOver and keyboard pass",
+      "owner": "QA/accessibility",
+      "effort": "S",
+      "dependencies": [],
+      "expected_impact": "Closes the iOS font and assistive-technology gaps this lab audit could not cover",
+      "acceptance_checks": [
+        "Notes recorded for index/privacy/support in iPhone Safari portrait: rendered heading font, no sideways scroll, all links reachable",
+        "VoiceOver rotor lists landmarks and headings in order; every link and FAQ summary is announced with a meaningful name",
+        "Keyboard (desktop Safari/Chrome) reaches every link and summary in visual order with a visible focus indicator"
+      ]
+    },
+    {
+      "id": "T2",
+      "phase": 1,
+      "priority": "P2",
+      "finding_ids": [
+        "F3"
+      ],
+      "title": "Make the home header reflow at 320 px with 44 px nav hit areas",
+      "owner": "frontend",
+      "effort": "S",
+      "dependencies": [],
+      "expected_impact": "Removes sideways scrolling and restores the Support link on small phones",
+      "acceptance_checks": [
+        "document.documentElement.scrollWidth equals clientWidth on index.html at 320, 360, 375 and 390 CSS px",
+        "Support link fully visible at 320 px",
+        "Each header nav link's bounding box is at least 44 px tall"
+      ]
+    },
+    {
+      "id": "T3",
+      "phase": 1,
+      "priority": "P3",
+      "finding_ids": [
+        "F4"
+      ],
+      "title": "Add a main landmark to index.html",
+      "owner": "frontend",
+      "effort": "XS",
+      "dependencies": [],
+      "expected_impact": "Consistent landmarks across all three pages for screen-reader navigation",
+      "acceptance_checks": [
+        "Exactly one main element on index.html containing the hero and all content sections; header and footer outside it"
+      ]
+    },
+    {
+      "id": "T4",
+      "phase": 2,
+      "priority": "P2",
+      "finding_ids": [
+        "F1"
+      ],
+      "title": "Re-skin all three pages to Stand Notice tokens, Barlow type and sharp corners",
+      "owner": "design/frontend",
+      "effort": "M",
+      "dependencies": [],
+      "expected_impact": "Site, share card and game read as one brand; secondary pages match the home page",
+      "acceptance_checks": [
+        "No border-radius other than 0 in index.html, privacy.html or support.html",
+        "CSS.getPlatformFontsForNode reports Barlow/Barlow Condensed for h1, .sign and body text on all three pages at 390 and 1440",
+        "Colour tokens match #09185E/#1533AC/#2B52D6/#C8268A/#C4DE30/#0B0B0C; all text pairs re-measured at >=4.5:1 (body) and >=3:1 (large)",
+        "Wordmark is the square road-sign plate with arrow, visually matching og-image.png",
+        "Fonts self-hosted, subset, font-display:swap; CLS stays 0 and the T2 overflow check still passes",
+        "Privacy page visible text is unchanged (diff of text content empty)"
+      ]
+    },
+    {
+      "id": "T5",
+      "phase": 2,
+      "priority": "P2",
+      "finding_ids": [
+        "F2"
+      ],
+      "title": "Show the real game screenshots on the home page",
+      "owner": "frontend/content",
+      "effort": "S",
+      "dependencies": [
+        "T4"
+      ],
+      "expected_impact": "Visitors see the actual game; JSON-LD screenshots match visible content",
+      "acceptance_checks": [
+        "img/game, img/row1 and img/home visible at 390 and 1440 with srcset 320w/640w, width/height set and non-empty alt",
+        "At least one real screenshot appears in the first viewport at 1440 and directly after the hero copy at 390",
+        "Every URL in the JSON-LD screenshot array is rendered on the page; CLS 0 in the same lab run"
+      ]
+    },
+    {
+      "id": "T6",
+      "phase": 2,
+      "priority": "P2",
+      "finding_ids": [
+        "F5"
+      ],
+      "title": "Turn the faux button into a status plate and add one real hero action",
+      "owner": "design/content",
+      "effort": "S",
+      "dependencies": [
+        "T4"
+      ],
+      "expected_impact": "Removes a dead tap; gives visitors a next step now and a store link at launch",
+      "acceptance_checks": [
+        "No non-interactive element has button styling (raised shadow or button shape)",
+        "The hero has exactly one keyboard-focusable primary action that navigates somewhere",
+        "Launch checklist item: replace the plate with Apple's App Store badge and an App Store Connect campaign link as soon as the store URL exists"
+      ]
+    },
+    {
+      "id": "T7",
+      "phase": 2,
+      "priority": "P3",
+      "finding_ids": [
+        "F6"
+      ],
+      "title": "Add a publisher Organization with a stable @id to the JSON-LD",
+      "owner": "frontend/SEO",
+      "effort": "XS",
+      "dependencies": [],
+      "expected_impact": "Clearer entity graph for search and AI agents",
+      "acceptance_checks": [
+        "All ld+json blocks parse; #game has publisher and author pointing to one @id reused by support.html",
+        "No rating, review or datePublished added before launch"
+      ]
+    }
+  ]
+}

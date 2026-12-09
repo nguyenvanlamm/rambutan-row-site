@@ -45,6 +45,7 @@
    },
    "mainEntity": {
     "@type": "Organization",
+    "@id": "https://nguyenvanlamm.github.io/rambutan-row-site/#publisher",
     "name": "Rambutan Row",
     "email": "lamnv260398@gmail.com",
     "url": "https://nguyenvanlamm.github.io/rambutan-row-site/"
@@ -70,33 +71,33 @@
  ]
 }
 </script>
-<style>
-  :root { --bg: #1A3591; --ink: #F3F7FF; --muted: #C2CDEE; --accent: #C6E33A; --line: rgba(243, 247, 255, 0.18); --foot: #0E2419; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 56px; }
-  .sign { display: inline-block; background: #2648B5; color: #FFF; text-decoration: none; font: 700 17px/1 "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.85); margin-bottom: 28px; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 22px; line-height: 1.3; margin: 32px 0 8px; }
-  h1, h2 { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-stretch: condensed; }
-  .muted { color: var(--muted); } a { color: var(--accent); }
-  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
-  footer { background: var(--foot); color: var(--muted); font-size: 14px; padding: 22px 20px 36px; text-align: center; }
-  footer a { color: var(--ink); }
-</style>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <a class="sign" href="./">Rambutan Row</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="sign" href="./" aria-label="Rambutan Row home"><span>Rambutan Row</span><span aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 10H15M10 4L16 10L10 16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a>
+    <nav class="site-nav" aria-label="Site"><a href="./">Home</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap doc">
   <h1>Rambutan Row Support</h1>
-  <p class="muted">Draw one sugar cane to guard the fruit stall from fruit bats that hang on. Coming soon to the App Store for iPhone.</p>
+  <p class="meta">Draw one sugar cane to guard the fruit stall from fruit bats that hang on. Coming soon to the App Store for iPhone.</p>
 
   <h2>Contact</h2>
   <p>Write to <a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a>. Please say which device you play on and, if it is about a row, its block and row number as shown at the top left of the screen (for example "Roadside · 4").</p>
 
   <h2 id="how-to-play">How to play</h2>
-  <p>Touch a clear spot (away from the dashed ring around a roost) and drag to draw one sugar cane. The cane gauge at the bottom shows how much cane is left. Lift your finger and the cane turns solid and drops; the sprinkler timer along the top starts and the fruit bats fly at the basket. A bat that hits the cane latches on and hangs there, adding its weight where it hit, so give your cane a foot and enough height that hanging bats cannot reach the fruit. If the timer runs out with no bat on the basket, the basket in the channel, near a fire barrel or tipped over, you win "Not a bite!" and one to three starfruit slices: the less cane you used, the more slices. New cane resets the row at once, for free. Chalk Line, used before you draw, sketches a cane that works; Clap, used while the timer runs, shakes every hanging bat off once. Both are earned by playing. Clear 7 of a block's 10 rows to open the next block.</p>
-
+  <ol class="howto">
+    <li><span><b>Draw.</b> Touch a clear spot (away from the dashed ring around a roost) and drag to draw one sugar cane. The cane gauge at the bottom shows how much cane is left.</span></li>
+    <li><span><b>Let go.</b> Lift your finger and the cane turns solid and drops. The sprinkler timer along the top starts and the fruit bats fly at the basket.</span></li>
+    <li><span><b>Carry the load.</b> A bat that hits the cane latches on and hangs there, adding its weight where it hit. Give your cane a foot and enough height that hanging bats cannot reach the fruit.</span></li>
+    <li><span><b>Win "Not a bite!"</b> You win when the timer runs out and no bat has reached the basket, and the basket has not fallen into a channel, ended up against a fire barrel or tipped over. You earn one to three starfruit slices: the less cane you used, the more slices.</span></li>
+    <li><span><b>Try again or get help.</b> New cane resets the row at once, for free. Chalk Line, used before you draw, sketches a cane that works; Clap, used while the timer runs, shakes every hanging bat off once. Both are earned by playing. Clear 7 of a block's 10 rows to open the next block.</span></li>
+  </ol>
   <h2 id="purchases">Purchases</h2>
   <p>Rambutan Row is free to play with optional in-app purchases, made through the App Store. The first 60 rows (blocks 1 to 6) are free. The Back Rows adds blocks 7 to 12, another 60 rows. Bat Yard adds a free-play sandbox behind the shed with no timer and no losing. Both are one-time purchases. Bought something before, or on another device with the same Apple Account? Open <em>Settings → Restore purchases</em>.</p>
 
@@ -104,10 +105,13 @@
   <p>Progress is saved on the device only. It is not synced between devices, and it is removed if you delete the app.</p>
 
   <hr>
-  <p class="muted"><a href="privacy.html">Privacy Policy</a></p>
+  <p class="meta"><a href="privacy.html">Privacy Policy</a></p>
 </main>
 <footer>
-  <span>&copy; 2026 Rambutan Row</span> &middot; <a href="./">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a>
+  <div class="wrap">
+    <span>&copy; 2026 Rambutan Row</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a><a href="mailto:lamnv260398@gmail.com">lamnv260398@gmail.com</a></nav>
+  </div>
 </footer>
 </body>
 </html>

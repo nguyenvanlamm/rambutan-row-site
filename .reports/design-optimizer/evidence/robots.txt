@@ -1,0 +1,22 @@
+# Rambutan Row site: all crawlers welcome, including search and AI bots.
+# Note: crawlers read robots.txt only at the host root (https://nguyenvanlamm.github.io/robots.txt);
+# this copy documents the same policy for the /rambutan-row-site/ path.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://nguyenvanlamm.github.io/rambutan-row-site/sitemap.xml
