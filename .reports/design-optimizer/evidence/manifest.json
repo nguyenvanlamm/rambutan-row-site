@@ -1,0 +1,26 @@
+{
+ "url": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+ "final_url": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+ "captured_at": "2026-12-09T07:40:00Z",
+ "target_type": "repo + live-url",
+ "note": "Captured from the site worktree (branch worktree-s9-site at 49f3246, after the search-optimizer commit) served on 127.0.0.1, because the live copy predates that commit. Agent-readiness scan reused from search-optimizer (one scan per stage).",
+ "files": {
+  "page.html": {"status": "copied", "source": "worktree index.html"},
+  "head.json": {"status": "derived"},
+  "screenshots": {"status": "ok", "tool": "playwright chromium", "files": ["{index,privacy,support}-{desktop 1440,mobile 390}-{fold,full}.webp"]},
+  "robots.txt": {"status": "copied", "source": "worktree (site path)"},
+  "sitemap.xml": {"status": "copied", "source": "worktree (site path)"},
+  "llms.txt": {"status": "copied", "source": "worktree (site path)"},
+  "agent-readiness/scan.json": {"status": "reused", "source": ".reports/search-optimizer/evidence/agent-readiness/scan.json", "scannedAt": "2026-12-09"}
+ },
+ "scan_case": "A",
+ "owners": {
+  "clarity": "dont-make-me-think",
+  "brand": "ux-ax-review", "responsive": "ux-ax-review", "accessibility": "ux-ax-review",
+  "performance": "ux-ax-review", "conversion": "ux-ax-review", "structured-data": "ux-ax-review",
+  "llms-txt": "ux-ax-review", "ai-actions": "ux-ax-review",
+  "agent-readiness-scan": "website-agent-readiness",
+  "robots-sitemap": "website-agent-readiness", "markdown-pages": "website-agent-readiness", "crawler-access": "website-agent-readiness",
+  "virality": "viral-product-evaluator", "meta-tags": "viral-product-evaluator"
+ }
+}

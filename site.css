@@ -1,0 +1,183 @@
+/* Rambutan Row site: the game's "Stand Notice" look.
+   Cobalt blue-hour sky, fuchsia afterglow, chartreuse sugar cane; UI chrome is monochrome
+   (near-black plates, white primary cells, hairline rules), corners are square, type is Barlow.
+   Tokens are copied from the game's approved mockup (design-demos/a-stand-notice.html). */
+
+/* Barlow, Barlow Condensed: SIL OFL 1.1 (fonts/OFL-Barlow.txt), subset to Latin, self-hosted. */
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* UI chrome */
+  --ink: #0B0B0C; --ink-2: #18181B; --paper: #FFFFFF; --grey: #A1A1A6;
+  --rule: rgba(255, 255, 255, 0.26);
+  /* scene */
+  --sky-0: #09185E; --sky-1: #1533AC; --sky-2: #2B52D6; --fuchsia: #C8268A;
+  --sign: #1C45CC; --cane: #C4DE30; --plum: #4A1236; --bottle: #0B2116; --starfruit: #F4CF2E;
+  /* text on cobalt: --soft is 7.0:1 on --sky-1, 9.5:1 on --sky-0 */
+  --soft: #D6DEFA;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; color: var(--paper); background: var(--sky-1); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--paper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--cane); }
+:focus-visible { outline: 3px solid var(--cane); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 700; line-height: 1.05; letter-spacing: 0.005em; margin: 0; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--paper); color: var(--ink); padding: 10px 14px; font-weight: 600; z-index: 10; text-decoration: none; }
+.skip:focus { top: 12px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header: the road-sign wordmark plate from the game's Home screen. */
+.site-head { background: var(--sky-0); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding-top: 16px; padding-bottom: 16px; }
+.sign { display: inline-flex; align-items: stretch; background: var(--sign); padding: 4px; text-decoration: none; color: var(--paper); }
+.sign span { display: inline-flex; align-items: center; border: 2px solid var(--paper); font: 700 22px/1 var(--cond); padding: 7px 12px 6px; white-space: nowrap; }
+.sign span + span { border-left: 0; padding: 7px 10px 6px; }
+.sign svg { width: 18px; height: 18px; }
+.sign:hover { color: var(--paper); background: var(--sky-2); }
+.site-nav { display: flex; flex-wrap: wrap; margin-right: -10px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--soft); text-decoration: none; font: 600 18px/1 var(--cond); letter-spacing: 0.02em; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--paper); text-decoration: underline; text-decoration-color: var(--cane); text-decoration-thickness: 2px; }
+
+/* Hero */
+.hero-band { background: linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 70%); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 44px; align-items: center; padding-top: 30px; padding-bottom: 60px; }
+.kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--soft); font: 600 18px/1.2 var(--cond); letter-spacing: 0.04em; text-transform: uppercase; }
+.tri { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 11px solid currentColor; flex: none; }
+.hero h1 { font-size: clamp(44px, 7vw, 74px); margin: 0 0 18px; }
+.hero h1 em { font-style: normal; color: var(--cane); }
+.lede { font-size: 19px; color: var(--soft); margin: 0 0 26px; max-width: 32em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+/* White primary cell and near-black secondary plate, as on the game's Home ("Open Up", "Shop"). */
+.cell { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 18px; font: 600 21px/1 var(--cond); letter-spacing: 0.01em; text-decoration: none; border: 2px solid var(--paper); cursor: pointer; }
+.cell svg { width: 20px; height: 20px; flex: none; }
+.cell-primary { background: var(--paper); color: var(--ink); }
+.cell-primary:hover { background: var(--cane); border-color: var(--cane); color: var(--ink); }
+.cell-plate { background: var(--ink); color: var(--paper); border-color: var(--rule); }
+.cell-plate:hover { border-color: var(--paper); color: var(--paper); }
+.share-note { min-height: 1.4em; margin: -8px 0 14px; color: var(--cane); font-weight: 600; font-size: 15px; }
+/* Status, not a button: a flat near-black notice plate with the game's triangle mark. */
+.status { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); border-left: 4px solid var(--cane); padding: 11px 16px; margin: 0; }
+.status .tri { color: var(--cane); }
+.status strong { display: block; font: 700 19px/1.15 var(--cond); }
+.status small { display: block; color: var(--grey); font-size: 14px; }
+.trust { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--soft); }
+.trust li { display: inline-flex; align-items: center; gap: 8px; }
+.trust li::before { content: ""; width: 10px; height: 4px; background: var(--cane); }
+
+/* Phones: the real build screenshots. Square UI, but an iPhone keeps its own rounded glass. */
+.phones { position: relative; margin: 0; display: grid; justify-items: center; }
+.phone { background: var(--ink); padding: 8px; border-radius: 34px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75); width: min(300px, 78vw); }
+.phone img { border-radius: 26px; width: 100%; }
+.phones figcaption { margin-top: 14px; color: var(--soft); font-size: 15px; text-align: center; max-width: 26em; }
+
+/* Sections */
+section { padding: 60px 0; border-top: 1px solid var(--rule); }
+.section-head { max-width: 42em; margin: 0 0 30px; }
+section h2 { font-size: clamp(32px, 4.4vw, 44px); margin: 0 0 10px; }
+.intro { color: var(--soft); margin: 0; }
+.steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.steps ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.steps .num { font: 700 40px/1 var(--cond); color: var(--paper); grid-row: span 2; }
+.steps h3 { font-size: 25px; }
+.steps p { margin: 0; color: var(--soft); }
+.steps .twist h3 { color: var(--cane); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.shots .phone { width: 100%; }
+.shots figure { margin: 0; }
+.shots figcaption { margin-top: 10px; color: var(--soft); font-size: 14px; }
+
+/* Results: the game's result words as plates with their meaning. */
+.results { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.results li { background: var(--ink); border: 1px solid var(--rule); padding: 14px; }
+.results b { display: block; font: 700 22px/1.1 var(--cond); margin-bottom: 4px; }
+.results span { color: var(--grey); font-size: 15px; line-height: 1.4; display: block; }
+.results .win { background: var(--paper); border-color: var(--paper); }
+.results .win b { color: var(--ink); }
+.results .win span { color: #3A3A3F; }
+
+/* The Orchard: a directory board like the game's Home. */
+.board { background: var(--ink); border: 1px solid var(--rule); }
+.board ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.board li { display: grid; grid-template-columns: 50px 1fr; align-items: baseline; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--rule); }
+.board li:nth-child(odd) { border-right: 1px solid var(--rule); }
+.board .n { font: 700 26px/1 var(--cond); color: var(--paper); }
+.board b { font: 600 21px/1.15 var(--cond); }
+.board small { display: block; color: var(--grey); font-size: 15px; }
+.board .paid { background: var(--ink-2); }
+.board-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 14px 18px; color: var(--grey); font-size: 15px; }
+.board-note b { color: var(--paper); font-weight: 600; }
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.tool { border-top: 3px solid var(--cane); padding-top: 14px; }
+.tool h3 { font-size: 25px; margin-bottom: 6px; }
+.tool p { margin: 0; color: var(--soft); }
+
+/* FAQ */
+.faq { max-width: 760px; }
+details { border-bottom: 1px solid var(--rule); }
+details:first-of-type { border-top: 1px solid var(--rule); }
+summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 10px 0; font: 600 21px/1.2 var(--cond); }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid var(--cane); transition: transform 0.15s; }
+details[open] summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
+details p { margin: 0 0 16px 25px; color: var(--soft); }
+
+/* Closing band: the fuchsia afterglow on the horizon. */
+.final { text-align: center; padding: 70px 0 76px; border-top: 0; background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, #6B3AA6 82%, var(--fuchsia) 100%); }
+.final h2 { margin-bottom: 12px; }
+.final p { max-width: 34em; margin: 0 auto 22px; }
+.final .actions { justify-content: center; margin-top: 4px; }
+
+/* Footer: the road band. */
+footer { background: var(--ink); color: var(--grey); font-size: 15px; padding: 26px 0 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+footer a { color: var(--paper); display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Text pages (privacy, support) */
+.doc { max-width: 680px; padding: 40px 22px 64px; }
+.doc h1 { font-size: clamp(38px, 6vw, 52px); margin: 0 0 10px; }
+.doc h2 { font-size: 28px; margin: 36px 0 8px; }
+.doc .meta { color: var(--soft); margin: 0 0 22px; }
+.doc p, .doc li { color: var(--paper); }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 6px 0; }
+.doc ol.howto { counter-reset: s; list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.doc ol.howto li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.doc ol.howto li::before { content: counter(s, decimal-leading-zero); font: 700 24px/1.1 var(--cond); }
+.doc .plate { background: var(--ink); border-left: 4px solid var(--cane); padding: 14px 18px; margin: 22px 0; }
+.doc .plate p { margin: 0; }
+.doc hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
+
+@media (max-width: 860px) {
+  .hero, .steps { grid-template-columns: 1fr; }
+  .hero { gap: 34px; padding-top: 14px; }
+  .status { display: flex; }
+  .results { grid-template-columns: 1fr 1fr; }
+  .results .win { grid-column: span 2; }
+  .tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .board ol { grid-template-columns: 1fr; }
+  .board li:nth-child(odd) { border-right: 0; }
+  .shots { gap: 12px; }
+  .sign span { font-size: 20px; }
+  .site-nav a { font-size: 17px; padding: 0 8px; }
+}
+@media (max-width: 380px) {
+  .results { grid-template-columns: 1fr; }
+  .results .win { grid-column: auto; }
+  .cell { width: 100%; justify-content: space-between; }
+}

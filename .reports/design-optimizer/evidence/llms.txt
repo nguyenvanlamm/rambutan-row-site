@@ -1,0 +1,23 @@
+# Rambutan Row
+
+> Rambutan Row is a one-finger physics puzzle for iPhone, coming soon to the App Store. At a roadside orchard stall at blue hour, you draw one sugar cane to guard a basket of rambutans from fruit bats. Every bat that hits the cane latches on and hangs there, adding its weight, so the cane has to block the gap and carry the load. Free to play with optional in-app purchases; no ads, no tracking, no account.
+
+Key facts:
+
+- Platform: iPhone (iOS), portrait, one finger. Not released yet: coming soon to the App Store; there is no store link yet. English only.
+- Core rule: drag one continuous sugar cane; lift your finger and it turns solid and drops under gravity. When the sprinkler timer starts, fruit bats fly at the basket. A bat that hits the cane hangs on where it hit and adds its weight, so a cane that blocks well can still tip, slide off the bank or swing a bat into the fruit.
+- A row lasts six to eight seconds. Keep every bat off the basket until the sprinklers come on to win "Not a bite!" and one to three starfruit slices; less cane earns more slices. Ways to lose: Raided!, Splash!, Too hot!, Spilled!
+- Content: 120 rows in 12 blocks of 10 (Roadside, Channel Rows, Fire Barrels, Fruit Crates, Flying Fox Hill, Tin Shed, Twin Stands, Weighing Shed, Wheelbarrow Slope, Shed Eaves, Harvest Lift, The Old Trees). Clear 7 of a block's 10 rows to open the next. Blocks 1 to 6 (60 rows) are free.
+- Help: New cane resets the row at once, for free. Chalk Line sketches a cane that works for you to trace; Clap shakes every hanging bat off once. Both are earned by playing and never sold. No lives, no energy, no coins.
+- Price: free to play, with two optional one-time in-app purchases: The Back Rows (blocks 7 to 12, 60 more rows) and Bat Yard (a free-play sandbox with no timer and no losing).
+- Privacy: no data collected. No ads, no analytics, no tracking, no account. The game only connects to Apple's App Store for purchases. Progress, settings and purchases stay on the device.
+
+## Pages
+
+- [Rambutan Row home](https://nguyenvanlamm.github.io/rambutan-row-site/): what the game is, how a row works, the 12 blocks, and FAQ
+- [Support](https://nguyenvanlamm.github.io/rambutan-row-site/support.html): contact, how to play, purchases and restoring, progress
+- [Privacy Policy](https://nguyenvanlamm.github.io/rambutan-row-site/privacy.html): what the game stores on the device and what it never collects
+
+## Contact
+
+- [Email](mailto:lamnv260398@gmail.com): support and questions
