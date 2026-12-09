@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Rambutan Row">
+<title>Rambutan Row</title>
+<path d="M0 0H16V16H0Z" fill="#1433A6"/>
+<g transform="scale(0.25)">
+<path d="M16.5 61L17.5 13.5L47.5 12.5L53 21.5" fill="none" stroke="#C4DE30" stroke-width="8" stroke-linejoin="round"/>
+<g transform="translate(32.5 13.2) scale(0.96)"><path d="M-3 4.6C-9.6 5.6 -12.6 12 -11.8 20.6L-10.4 24Q-9 22.1 -7.7 24.6Q-6.3 22.9 -4.6 25L-2.6 18ZM3 4.6C9.6 5.6 12.6 12 11.8 20.6L10.4 24Q9 22.1 7.7 24.6Q6.3 22.9 4.6 25L2.6 18ZM-6.2 12A6.2 8.4 0 1 0 6.2 12A6.2 8.4 0 1 0 -6.2 12ZM-7.1 28.6A7.1 7.1 0 1 0 7.1 28.6A7.1 7.1 0 1 0 -7.1 28.6Z" fill="#B3683A"/></g>
+</g>
+</svg>

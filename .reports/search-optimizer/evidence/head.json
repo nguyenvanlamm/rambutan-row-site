@@ -1,0 +1,18 @@
+{
+ "title": "Rambutan Row: guard the fruit stall from hanging batsBlue hour at the orchard stall: a sugar cane stands over a basket of fruit while two fruit bats hang from it and a third flies in",
+ "meta": {
+  "viewport": "width=device-width, initial-scale=1",
+  "description": "A one-finger physics puzzle for iPhone. Draw one sugar cane to guard a basket of rambutans. Every fruit bat that hits it hangs on and adds weight. Coming soon to the App Store. No ads, no account.",
+  "theme-color": "#1A3591",
+  "og:site_name": "Rambutan Row",
+  "og:title": "Rambutan Row: guard the fruit stall from hanging bats",
+  "og:description": "Draw one sugar cane to guard a basket of rambutans. Every fruit bat that hits it hangs on and adds weight. Coming soon to the App Store for iPhone.",
+  "og:type": "website",
+  "og:url": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+  "og:locale": "en_US"
+ },
+ "canonical": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+ "jsonld": [
+  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"VideoGame\",\n \"@id\": \"https://nguyenvanlamm.github.io/rambutan-row-site/#game\",\n \"name\": \"Rambutan Row\",\n \"url\": \"https://nguyenvanlamm.github.io/rambutan-row-site/\",\n \"description\": \"A one-finger physics puzzle for iPhone: draw one sugar cane to guard a basket of fruit at a roadside orchard stall. Every fruit bat that hits the cane hangs on and adds its weight.\",\n \"genre\": \"Puzzle\",\n \"gamePlatform\": \"iPhone\",\n \"operatingSystem\": \"iOS\",\n \"inLanguage\": \"en\",\n \"isAccessibleForFree\": true\n}"
+ ]
+}

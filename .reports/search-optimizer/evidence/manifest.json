@@ -1,0 +1,39 @@
+{
+ "url": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+ "final_url": "https://nguyenvanlamm.github.io/rambutan-row-site/",
+ "captured_at": "2026-12-09T07:32:00Z",
+ "target_type": "live-url + repo",
+ "repo": "rambutan-row-site (worktree s9-site)",
+ "files": {
+  "page.html": {
+   "status": 200
+  },
+  "head.json": {
+   "status": "derived"
+  },
+  "robots.txt": {
+   "status": 200,
+   "note": "host root; no robots.txt at /rambutan-row-site/ (404)"
+  },
+  "sitemap.xml": {
+   "status": 404,
+   "reason": "not found (host root and /rambutan-row-site/)"
+  },
+  "llms.txt": {
+   "status": 200,
+   "note": "host root; does not list Rambutan Row; /rambutan-row-site/llms.txt 404"
+  }
+ },
+ "owners": {
+  "meta-tags": "seo-ai-optimizer",
+  "robots-sitemap": "seo-ai-optimizer",
+  "structured-data": "seo-ai-optimizer",
+  "llms-txt": "seo-ai-optimizer",
+  "crawler-access": "seo-ai-optimizer",
+  "markdown-pages": "website-agent-readiness",
+  "ai-actions": "not-covered: no web-branch member evaluates it; run /ux-ax-review or /design-optimizer",
+  "agent-readiness-scan": "website-agent-readiness",
+  "virality": "viral-product-evaluator"
+ },
+ "scan_case": "A"
+}
